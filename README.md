@@ -61,7 +61,7 @@ pnpm film:compare
 
 ## 部署
 
-推送到 `master` 会由 `.github/workflows/pages.yml` 自动构建并发布到 GitHub Pages。站点不假定自己部署在域名根目录：资源地址都相对页面本身（`src/assets.js`），本地和 Pages 的子路径下是同一套构建。
+推送到 `main` 会由 `.github/workflows/pages.yml` 自动构建并发布到 GitHub Pages。站点不假定自己部署在域名根目录：资源地址都相对页面本身（`src/assets.js`），本地和 Pages 的子路径下是同一套构建。
 
 ```sh
 pnpm pages:check      # 先构建，再按 Pages 的方式（挂在 /pelican-bike/ 子路径下）加载一遍

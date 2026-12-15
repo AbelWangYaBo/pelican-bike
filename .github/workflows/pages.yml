@@ -1,10 +1,10 @@
-# Publishes the web scene to GitHub Pages on every push to master.
+# Publishes the web scene to GitHub Pages on every push to main.
 # The model, textures and thunder clips are in public/, so no Blender is needed here.
 name: Pages
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
