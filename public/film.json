@@ -1,0 +1,26 @@
+{
+  "fps": 30,
+  "duration": 15,
+  "width": 1920,
+  "height": 1080,
+  "cloudHeight": 13,
+  "shots": [
+    { "name": "crane", "start": 0.0, "end": 4.0, "world": [0, 5.5, 13.62], "drop": 1.6, "fov": 40 },
+    { "name": "chase", "start": 4.0, "end": 7.5, "back": 3.2, "left": [1.9, 1.5], "up": 0.55,
+      "look": [0.8, 0, 0.85], "fov": 50 },
+    { "name": "closeup", "start": 7.5, "end": 11.0, "front": [1.9, 1.6], "left": 1.05, "up": 1.85,
+      "look": [0.3, 0, 1.72], "fov": 32 },
+    { "name": "pullback", "start": 11.0, "end": 15.0, "front": 2.6, "left": 2.6, "up": 1.6, "fov": [46, 40],
+      "to": "crane" }
+  ],
+  "strikes": [
+    { "t": 1.2, "kind": "ground", "seed": 101, "ahead": 1.0, "side": -2.6 },
+    { "t": 3.3, "kind": "crown", "seed": 202 },
+    { "t": 5.6, "kind": "ground", "seed": 303, "ahead": 3.0, "side": 2.4 },
+    { "t": 6.9, "kind": "ring", "seed": 404, "angle": 6.78 },
+    { "t": 9.0, "kind": "crown", "seed": 505 },
+    { "t": 12.4, "kind": "ground", "seed": 606, "ahead": 1.5, "side": -2.2 },
+    { "t": 13.0, "kind": "crown", "seed": 707 },
+    { "t": 13.6, "kind": "ground", "seed": 808, "ahead": 0.5, "side": 2.8 }
+  ]
+}

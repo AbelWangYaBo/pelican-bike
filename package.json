@@ -1,0 +1,37 @@
+{
+  "name": "pelican-bike",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "雷霆闪光超绝豪华鹈鹕骑自行车 — Blender-built asset, three.js real-time scene, two film pipelines",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/",
+    "shots": "node scripts/screenshots.mjs",
+    "cases": "node scripts/defect-cases.mjs",
+    "setup": "pnpm asset && pnpm textures && pnpm audio && pnpm fixtures",
+    "asset": "node scripts/blender.mjs build_asset.py",
+    "asset:preview": "node scripts/blender.mjs preview_asset.py --blend data/asset/pelican-bike.blend",
+    "textures": "node scripts/blender.mjs make_textures.py",
+    "audio": "node scripts/blender.mjs synth_thunder.py",
+    "audio:check": "node scripts/blender.mjs check_thunder.py",
+    "fixtures": "node scripts/blender.mjs export_fixtures.py",
+    "film:scene": "node scripts/blender.mjs build_film.py --blend data/asset/pelican-bike.blend",
+    "film:render": "node scripts/blender.mjs render_film.py --blend data/asset/pelican-film.blend -- --out data/frames-blender",
+    "film:capture": "node scripts/capture_film.mjs",
+    "film:encode:blender": "node scripts/blender.mjs encode_film.py -- --frames data/frames-blender --out data/out/pelican-film-blender",
+    "film:encode:threejs": "node scripts/blender.mjs encode_film.py -- --frames data/frames-threejs --out data/out/pelican-film-threejs",
+    "film:check:blender": "node scripts/check_film.mjs data/out/pelican-film-blender.mp4 --frames data/frames-blender --sheet data/out/check-blender.png",
+    "film:check:threejs": "node scripts/check_film.mjs data/out/pelican-film-threejs.mp4 --frames data/frames-threejs --sheet data/out/check-threejs.png",
+    "film:compare": "node scripts/compare_films.mjs data/frames-threejs data/frames-blender"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0",
+    "vite": "8.4.3"
+  }
+}

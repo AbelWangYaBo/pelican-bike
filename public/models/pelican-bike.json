@@ -1,0 +1,51 @@
+{
+  "fps": 30,
+  "loop_seconds": 2.5,
+  "loop_frames": 75,
+  "nominal_speed": 5.12708,
+  "wheel_r": 0.34,
+  "wheelbase": 1.1,
+  "crank_len": 0.17,
+  "gear": 2.0,
+  "ring_radius": 6.12,
+  "steer_tilt_deg": 20.556,
+  "head_bottom": [
+    0.0,
+    0.74,
+    0.5
+  ],
+  "front_axle": [
+    0.0,
+    0.34,
+    0.58
+  ],
+  "rear_axle": [
+    0.0,
+    0.34,
+    -0.52
+  ],
+  "bb": [
+    0.0,
+    0.27,
+    -0.1
+  ],
+  "locators": [
+    "loc_back",
+    "loc_beak_tip",
+    "loc_crown",
+    "loc_grip_L",
+    "loc_grip_R",
+    "loc_head",
+    "loc_hub_front",
+    "loc_hub_rear",
+    "loc_lamp",
+    "loc_pedal_L",
+    "loc_pedal_R"
+  ],
+  "bulb_materials": [
+    "bulb0",
+    "bulb1",
+    "bulb2",
+    "bulb3"
+  ]
+}
