@@ -2,6 +2,8 @@
 
 一只戴皇冠、披红斗篷、夹单片眼镜的鹈鹕，骑着镀金自行车，在带跑马灯的镜面大理石舞台上迎着闪电兜圈。
 
+在线演示：<https://abelwangyabo.github.io/pelican-bike/>
+
 三样产出，共用同一个模型、同一份分镜、同一批雷击和同一段雷声：
 
 | 产出 | 在哪 | 怎么来的 |
@@ -14,12 +16,17 @@
 
 ## 快速开始
 
-需要 Blender 5.3（默认找 `/Applications/Blender.app`，其它位置用环境变量 `$BLENDER`）、Node 22+、pnpm。
+只想跑网页，需要 Node 22+ 和 pnpm——模型、贴图、雷声都已经在仓库里：
 
 ```sh
 pnpm install
-pnpm setup        # 模型 + 动画、舞台贴图、雷声、测试夹具
 pnpm dev          # 打开 http://127.0.0.1:5173
+```
+
+要重新生成这些资源或渲染成片，另需 Blender 5.3（默认找 `/Applications/Blender.app`，其它位置用环境变量 `$BLENDER`）：
+
+```sh
+pnpm setup        # 模型 + 动画、舞台贴图、雷声、测试夹具
 ```
 
 `data/` 是生成物（帧、成片、截图、.blend），不进版本库，删掉重跑即可。
@@ -52,6 +59,15 @@ pnpm film:compare
 
 渲染中断后重跑 `pnpm film:render` 会接着渲，已有帧不覆盖。
 
+## 部署
+
+推送到 `master` 会由 `.github/workflows/pages.yml` 自动构建并发布到 GitHub Pages。站点不假定自己部署在域名根目录：资源地址都相对页面本身（`src/assets.js`），本地和 Pages 的子路径下是同一套构建。
+
+```sh
+pnpm pages:check      # 先构建，再按 Pages 的方式（挂在 /pelican-bike/ 子路径下）加载一遍
+node scripts/pages-check.mjs https://abelwangyabo.github.io/pelican-bike/    # 直接检查线上
+```
+
 ## 结构
 
 ```
@@ -67,13 +83,15 @@ public/
   film.json             分镜与雷击时间表：网页、Blender、测试都读它
   models/ textures/ audio/
 src/
+  assets.js             public/ 下资源的地址：相对站点根目录，Pages 的子路径下同样可用
   main.js               装配、逐步模拟、?film=1 逐帧接口
   ride.js               骑行模型、自动驾驶、成片路径（纯函数）
   film.js               镜头机位、雷击落点、雷声提示（纯函数）
   stage.js rider.js camera.js input.js audio.js ui.js
   fx/                   闪电、电弧、拖尾、火花、速度线
-scripts/                Blender 调用、浏览器驱动、逐帧截取、成片检查
+scripts/                Blender 调用、浏览器驱动、逐帧截取、成片检查与对表、Pages 检查
 tests/                  node --test：闪电生成器与 Blender 逐点一致、骑行模型、镜头数学
+.github/workflows/      Pages 部署
 ```
 
 ## 两条成片管线
@@ -89,9 +107,10 @@ pnpm test          # 22 项：生成器一致性、骑行与自动驾驶、分�
 pnpm shots         # 无头 Chrome 里真实操作一遍：入场、落雷、Tab 切换、加速转向、手机尺寸
 pnpm audio:check   # 雷声：采样率、时长、峰值、淡出、远近音色
 pnpm cases         # 需求没写明的行为，逐条跑给用户确认
+pnpm pages:check   # 构建后按 Pages 的子路径方式加载一遍：能入场、画面不空白
 ```
 
-`pnpm shots` 和两条 `film:check` 遇到任何控制台报错、页面异常或请求失败都会以非零退出。
+`pnpm shots`、`pnpm cases` 和 `pnpm pages:check` 遇到任何控制台报错、页面异常、请求失败或 404 之类的错误响应都会以非零退出。
 
 ## 已知取舍
 

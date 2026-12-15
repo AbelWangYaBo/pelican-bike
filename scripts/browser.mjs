@@ -1,5 +1,6 @@
 // Shared plumbing for anything that drives the real app in a browser: the Vite dev server
-// and a system Chrome through Playwright, with every console error / failed request recorded.
+// and a system Chrome through Playwright, with every console error, page error, failed
+// request and error response (404 and the like) recorded.
 import { spawn } from "node:child_process";
 import { chromium } from "playwright";
 import { ROOT } from "./blender.mjs";
@@ -29,9 +30,10 @@ export async function startServer() {
 }
 
 /**
- * @param {{ width?: number, height?: number, query?: string, errors: string[] }} options
+ * A headless Chrome with a blank page that reports everything that goes wrong into `errors`.
+ * Callers navigate the page themselves.
  */
-export async function openPage({ width = 1280, height = 720, query = "", errors }) {
+export async function openBrowser({ width = 1280, height = 720, errors }) {
   const browser = await chromium.launch({
     channel: "chrome",
     headless: true,
@@ -46,6 +48,19 @@ export async function openPage({ width = 1280, height = 720, query = "", errors 
   });
   page.on("pageerror", (error) => errors.push(`[pageerror] ${error.message}`));
   page.on("requestfailed", (request) => errors.push(`[requestfailed] ${request.url()}`));
-  await page.goto(`${BASE}/${query}`, { waitUntil: "load" });
-  return { browser, context, page, base: page.url() };
+  page.on("response", (response) => {
+    if (response.status() >= 400) errors.push(`[http ${response.status()}] ${response.url()}`);
+  });
+  return { browser, context, page };
+}
+
+/**
+ * The app served by the Vite dev server, ready to be driven.
+ *
+ * @param {{ width?: number, height?: number, query?: string, errors: string[] }} options
+ */
+export async function openPage({ width, height, query = "", errors }) {
+  const opened = await openBrowser({ width, height, errors });
+  await opened.page.goto(`${BASE}/${query}`, { waitUntil: "load" });
+  return { ...opened, base: opened.page.url() };
 }

@@ -12,6 +12,7 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { asset } from "./assets.js";
 import { ThunderAudio } from "./audio.js";
 import { Cameras } from "./camera.js";
 import { cameraPose, frameTime, shotAt, strikeTarget, thunderFor } from "./film.js";
@@ -63,8 +64,8 @@ async function boot() {
   const input = createInput();
   const audio = new ThunderAudio();
   const [meta, schedule] = await Promise.all([
-    fetch("/models/pelican-bike.json").then((response) => response.json()),
-    fetch("/film.json").then((response) => response.json()),
+    fetch(asset("models/pelican-bike.json")).then((response) => response.json()),
+    fetch(asset("film.json")).then((response) => response.json()),
   ]);
   const params = createRideParams(meta);
 
@@ -88,7 +89,7 @@ async function boot() {
     ringRadius: params.ringRadius,
     cloudHeight: schedule.cloudHeight,
   });
-  const rider = await loadRider("/models/pelican-bike.glb", stage.envMap, meta);
+  const rider = await loadRider(asset("models/pelican-bike.glb"), stage.envMap, meta);
   scene.add(rider.root);
   const lightning = new Lightning(scene, { cloudHeight: schedule.cloudHeight });
   rider.lean.add(lightning.arcGroup);

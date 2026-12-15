@@ -6,6 +6,7 @@
 import * as THREE from "three";
 import { Reflector } from "three/addons/objects/Reflector.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { asset } from "./assets.js";
 
 const BULBS = 288;
 const COMETS = 3;
@@ -140,8 +141,8 @@ function aimCone(mesh, from, to, halfAngle) {
 export async function buildStage(scene, renderer, { ringRadius, cloudHeight }) {
   const loader = new THREE.TextureLoader();
   const [marbleMap, skyMap] = await Promise.all([
-    loader.loadAsync("/textures/marble.png"),
-    loader.loadAsync("/textures/sky.png"),
+    loader.loadAsync(asset("textures/marble.png")),
+    loader.loadAsync(asset("textures/sky.png")),
   ]);
   marbleMap.wrapS = marbleMap.wrapT = THREE.RepeatWrapping;
   marbleMap.colorSpace = THREE.SRGBColorSpace;

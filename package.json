@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "pages:check": "pnpm build && node scripts/pages-check.mjs --dist",
     "test": "node --test tests/",
     "shots": "node scripts/screenshots.mjs",
     "cases": "node scripts/defect-cases.mjs",

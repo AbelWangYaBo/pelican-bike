@@ -1,6 +1,8 @@
 // Thunder through WebAudio. The clips are the ones blender/synth_thunder.py writes, the same
 // files the Blender edit puts on the film.
 
+import { asset } from "./assets.js";
+
 export class ThunderAudio {
   constructor() {
     this.context = null;
@@ -13,7 +15,7 @@ export class ThunderAudio {
     this.context = new AudioContext();
     if (this.context.state === "suspended") await this.context.resume();
     const clips = await Promise.all(
-      [0, 1, 2, 3].map((variant) => fetch(`/audio/thunder_${variant}.wav`).then((response) => response.arrayBuffer())),
+      [0, 1, 2, 3].map((variant) => fetch(asset(`audio/thunder_${variant}.wav`)).then((response) => response.arrayBuffer())),
     );
     this.buffers = await Promise.all(clips.map((data) => this.context.decodeAudioData(data)));
   }
