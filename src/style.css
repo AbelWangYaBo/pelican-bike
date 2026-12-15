@@ -333,11 +333,9 @@ kbd {
 }
 .drape.left {
   left: 0;
-  border-right: 3px solid var(--gold-dim);
 }
 .drape.right {
   right: 0;
-  border-left: 3px solid var(--gold-dim);
 }
 #app[data-state="playing"] .drape.left {
   transform: translateX(-102%);
