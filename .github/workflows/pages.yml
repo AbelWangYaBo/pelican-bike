@@ -40,5 +40,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # The action now lives at actions/deploy-pages (it used to be actions/actions-deploy-pages).
       - id: deployment
-        uses: actions/actions-deploy-pages@v4
+        uses: actions/deploy-pages@v4
